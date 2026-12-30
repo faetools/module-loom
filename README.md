@@ -3,6 +3,29 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen)
 
+<h3 align="center">Loom videos in Hugo pages</h3>
+
+A Hugo module with a shortcode that shows a [Loom](https://www.loom.com) video in a page, as wide as the text and without Loom's buttons and titles around it.
+
+## Usage
+
+Import the module in the configuration of the site or module:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-loom
+```
+
+Then give `loom` the ID at the end of the video's address, here `https://www.loom.com/share/763f34fbfd4d4b96bd9422dd1c041201`:
+
+```go-html-template
+{{< loom 763f34fbfd4d4b96bd9422dd1c041201 >}}
+```
+
+Its style goes into the bundle of [module-css-bundler](https://github.com/faetools/module-css-bundler), so each page needs `{{ partial "head/css" . }}` in its head.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
